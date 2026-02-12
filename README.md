@@ -11,8 +11,8 @@ A lightweight Human Resource Management System for managing employees and tracki
 
 ## Live Demo
 
-- **Frontend:** [https://hrms-lite.vercel.app](https://hrms-lite.vercel.app)
-- **Backend API:** [https://hrms-lite-api-rl5y.onrender.com](https://hrms-lite-api-rl5y.onrender.com)
+- **Frontend:** [https://hr-ms-etharaai.vercel.app/](https://hr-ms-etharaai.vercel.app/)
+- **Backend API:**[https://hrms-etharaai-5luq.onrender.com](https://hrms-etharaai-5luq.onrender.com))
 
 ## Features
 
