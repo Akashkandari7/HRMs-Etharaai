@@ -1,9 +1,9 @@
 /*
- * Employees page - manage employee records
+ * Employees page - manage employee records with sort dropdown
  * by Akash Khandari
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { employeeApi } from '../api';
 import { useToast } from '../App';
 import Modal from '../components/Modal';
@@ -13,6 +13,13 @@ function Employees() {
     const [loading, setLoading] = useState(true);
     const [showModal, setShowModal] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
+    const [sortBy, setSortBy] = useState('name');
+    const [sortDir, setSortDir] = useState('asc');
+    const [showSortDropdown, setShowSortDropdown] = useState(false);
+    const [showFilterDropdown, setShowFilterDropdown] = useState(false);
+    const [filterDept, setFilterDept] = useState('');
+    const sortRef = useRef(null);
+    const filterRef = useRef(null);
     const [formData, setFormData] = useState({
         employee_id: '',
         full_name: '',
@@ -26,6 +33,16 @@ function Employees() {
 
     useEffect(() => {
         loadEmployees();
+    }, []);
+
+    // close dropdowns on outside click
+    useEffect(() => {
+        function handleClick(e) {
+            if (sortRef.current && !sortRef.current.contains(e.target)) setShowSortDropdown(false);
+            if (filterRef.current && !filterRef.current.contains(e.target)) setShowFilterDropdown(false);
+        }
+        document.addEventListener('mousedown', handleClick);
+        return () => document.removeEventListener('mousedown', handleClick);
     }, []);
 
     async function loadEmployees() {
@@ -86,11 +103,24 @@ function Employees() {
         }
     }
 
-    const filtered = employees.filter(emp =>
-        emp.full_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        emp.employee_id.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        emp.department.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    // filter + sort logic
+    const departments = [...new Set(employees.map(e => e.department))];
+
+    const filtered = employees
+        .filter(emp =>
+            (emp.full_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                emp.employee_id.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                emp.department.toLowerCase().includes(searchTerm.toLowerCase())) &&
+            (filterDept === '' || emp.department === filterDept)
+        )
+        .sort((a, b) => {
+            let cmp = 0;
+            if (sortBy === 'name') cmp = a.full_name.localeCompare(b.full_name);
+            else if (sortBy === 'id') cmp = a.employee_id.localeCompare(b.employee_id);
+            else if (sortBy === 'dept') cmp = a.department.localeCompare(b.department);
+            else if (sortBy === 'email') cmp = a.email.localeCompare(b.email);
+            return sortDir === 'asc' ? cmp : -cmp;
+        });
 
     const getDeptColor = (dept) => {
         const d = dept.toLowerCase();
@@ -98,8 +128,17 @@ function Employees() {
         if (d.includes('hr') || d.includes('human')) return 'bg-purple-500/15 text-purple-300 border-purple-500/20';
         if (d.includes('market')) return 'bg-pink-500/15 text-pink-300 border-pink-500/20';
         if (d.includes('sales')) return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/20';
+        if (d.includes('finance')) return 'bg-amber-500/15 text-amber-300 border-amber-500/20';
+        if (d.includes('design')) return 'bg-indigo-500/15 text-indigo-300 border-indigo-500/20';
         return 'bg-slate-500/15 text-slate-300 border-slate-500/20';
     };
+
+    const sortOptions = [
+        { value: 'name', label: 'Name', icon: 'sort_by_alpha' },
+        { value: 'id', label: 'Employee ID', icon: 'tag' },
+        { value: 'dept', label: 'Department', icon: 'domain' },
+        { value: 'email', label: 'Email', icon: 'email' },
+    ];
 
     if (loading) {
         return (
@@ -156,7 +195,7 @@ function Employees() {
                     <div className="flex justify-between items-start">
                         <div>
                             <p className="text-blue-300/70 text-sm">Departments</p>
-                            <h2 className="text-2xl font-bold text-white mt-1">{new Set(employees.map(e => e.department)).size}</h2>
+                            <h2 className="text-2xl font-bold text-white mt-1">{departments.length}</h2>
                         </div>
                         <span className="material-symbols-outlined text-blue-400/50">domain</span>
                     </div>
@@ -172,9 +211,9 @@ function Employees() {
                 </div>
             </div>
 
-            {/* search bar */}
-            <div className="flex items-center gap-4 animate-slide-up stagger-5">
-                <div className="relative flex-1 max-w-md">
+            {/* search + sort + filter bar */}
+            <div className="flex items-center gap-3 flex-wrap animate-slide-up stagger-5">
+                <div className="relative flex-1 min-w-[200px] max-w-md">
                     <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-blue-400/50 text-xl">search</span>
                     <input
                         type="text"
@@ -184,10 +223,87 @@ function Employees() {
                         onChange={e => setSearchTerm(e.target.value)}
                     />
                 </div>
-                <button className="glass-card px-4 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white flex items-center gap-2 transition-colors">
-                    <span className="material-symbols-outlined text-lg">filter_list</span>
-                    Filter
-                </button>
+
+                {/* sort dropdown */}
+                <div className="relative" ref={sortRef}>
+                    <button
+                        onClick={() => setShowSortDropdown(!showSortDropdown)}
+                        className="glass-card px-4 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white flex items-center gap-2 transition-colors"
+                    >
+                        <span className="material-symbols-outlined text-lg">swap_vert</span>
+                        Sort
+                        <span className={`material-symbols-outlined text-sm transition-transform duration-200 ${showSortDropdown ? 'rotate-180' : ''}`}>expand_more</span>
+                    </button>
+
+                    {showSortDropdown && (
+                        <div className="absolute left-0 top-full mt-2 w-52 glass-dropdown z-40">
+                            <div className="px-3 py-2 text-xs text-blue-300/50 uppercase font-medium">Sort by</div>
+                            {sortOptions.map(opt => (
+                                <button
+                                    key={opt.value}
+                                    className={`glass-dropdown-item ${sortBy === opt.value ? 'text-blue-300' : ''}`}
+                                    onClick={() => {
+                                        if (sortBy === opt.value) {
+                                            setSortDir(d => d === 'asc' ? 'desc' : 'asc');
+                                        } else {
+                                            setSortBy(opt.value);
+                                            setSortDir('asc');
+                                        }
+                                        setShowSortDropdown(false);
+                                    }}
+                                >
+                                    <span className="material-symbols-outlined text-lg">{opt.icon}</span>
+                                    {opt.label}
+                                    {sortBy === opt.value && (
+                                        <span className="material-symbols-outlined text-sm ml-auto">
+                                            {sortDir === 'asc' ? 'arrow_upward' : 'arrow_downward'}
+                                        </span>
+                                    )}
+                                </button>
+                            ))}
+                        </div>
+                    )}
+                </div>
+
+                {/* filter dropdown */}
+                <div className="relative" ref={filterRef}>
+                    <button
+                        onClick={() => setShowFilterDropdown(!showFilterDropdown)}
+                        className={`glass-card px-4 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors ${filterDept ? 'text-blue-300 border-blue-500/30' : 'text-slate-300 hover:text-white'}`}
+                    >
+                        <span className="material-symbols-outlined text-lg">filter_list</span>
+                        {filterDept || 'Filter'}
+                        <span className={`material-symbols-outlined text-sm transition-transform duration-200 ${showFilterDropdown ? 'rotate-180' : ''}`}>expand_more</span>
+                    </button>
+
+                    {showFilterDropdown && (
+                        <div className="absolute left-0 top-full mt-2 w-52 glass-dropdown z-40">
+                            <div className="px-3 py-2 text-xs text-blue-300/50 uppercase font-medium">Department</div>
+                            <button
+                                className={`glass-dropdown-item ${filterDept === '' ? 'text-blue-300' : ''}`}
+                                onClick={() => { setFilterDept(''); setShowFilterDropdown(false); }}
+                            >
+                                <span className="material-symbols-outlined text-lg">clear_all</span>
+                                All Departments
+                            </button>
+                            <div className="glass-dropdown-divider" />
+                            {departments.map(dept => (
+                                <button
+                                    key={dept}
+                                    className={`glass-dropdown-item ${filterDept === dept ? 'text-blue-300' : ''}`}
+                                    onClick={() => { setFilterDept(dept); setShowFilterDropdown(false); }}
+                                >
+                                    <span className="material-symbols-outlined text-lg">domain</span>
+                                    {dept}
+                                    {filterDept === dept && <span className="material-symbols-outlined text-sm ml-auto text-blue-400">check</span>}
+                                </button>
+                            ))}
+                        </div>
+                    )}
+                </div>
+
+                {/* result count */}
+                <span className="text-xs text-slate-500 ml-auto">{filtered.length} of {employees.length} employees</span>
             </div>
 
             {/* table */}
@@ -196,17 +312,25 @@ function Employees() {
                     <div className="p-12 text-center">
                         <span className="material-symbols-outlined text-4xl text-blue-400/30 mb-2">group</span>
                         <p className="text-white font-medium">No employees found</p>
-                        <p className="text-blue-300/50 text-sm">{employees.length === 0 ? 'Add your first employee' : 'Try a different search'}</p>
+                        <p className="text-blue-300/50 text-sm">{employees.length === 0 ? 'Add your first employee' : 'Try a different search or filter'}</p>
                     </div>
                 ) : (
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-sm">
                             <thead className="text-xs uppercase text-blue-300/60 border-b border-blue-500/10">
                                 <tr>
-                                    <th className="px-5 py-3 font-medium">ID</th>
-                                    <th className="px-5 py-3 font-medium">Full Name</th>
-                                    <th className="px-5 py-3 font-medium">Email Address</th>
-                                    <th className="px-5 py-3 font-medium">Department</th>
+                                    <th className="px-5 py-3 font-medium sort-btn" onClick={() => { setSortBy('id'); setSortDir(d => sortBy === 'id' ? (d === 'asc' ? 'desc' : 'asc') : 'asc'); }}>
+                                        <span className="flex items-center gap-1">ID {sortBy === 'id' && <span className="material-symbols-outlined text-xs">{sortDir === 'asc' ? 'arrow_upward' : 'arrow_downward'}</span>}</span>
+                                    </th>
+                                    <th className="px-5 py-3 font-medium sort-btn" onClick={() => { setSortBy('name'); setSortDir(d => sortBy === 'name' ? (d === 'asc' ? 'desc' : 'asc') : 'asc'); }}>
+                                        <span className="flex items-center gap-1">Full Name {sortBy === 'name' && <span className="material-symbols-outlined text-xs">{sortDir === 'asc' ? 'arrow_upward' : 'arrow_downward'}</span>}</span>
+                                    </th>
+                                    <th className="px-5 py-3 font-medium sort-btn" onClick={() => { setSortBy('email'); setSortDir(d => sortBy === 'email' ? (d === 'asc' ? 'desc' : 'asc') : 'asc'); }}>
+                                        <span className="flex items-center gap-1">Email {sortBy === 'email' && <span className="material-symbols-outlined text-xs">{sortDir === 'asc' ? 'arrow_upward' : 'arrow_downward'}</span>}</span>
+                                    </th>
+                                    <th className="px-5 py-3 font-medium sort-btn" onClick={() => { setSortBy('dept'); setSortDir(d => sortBy === 'dept' ? (d === 'asc' ? 'desc' : 'asc') : 'asc'); }}>
+                                        <span className="flex items-center gap-1">Department {sortBy === 'dept' && <span className="material-symbols-outlined text-xs">{sortDir === 'asc' ? 'arrow_upward' : 'arrow_downward'}</span>}</span>
+                                    </th>
                                     <th className="px-5 py-3 font-medium">Status</th>
                                     <th className="px-5 py-3 font-medium">Actions</th>
                                 </tr>

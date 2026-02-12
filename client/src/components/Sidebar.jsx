@@ -1,14 +1,38 @@
 /*
- * Sidebar component
+ * Sidebar component with user profile dropdown
  * by Akash Khandari
  */
 
+import { useState, useRef, useEffect } from 'react';
+
 function Sidebar({ currentPage, onNavigate }) {
+    const [showDropdown, setShowDropdown] = useState(false);
+    const dropdownRef = useRef(null);
+
     const navItems = [
         { id: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
         { id: 'employees', label: 'Employees', icon: 'people' },
         { id: 'attendance', label: 'Attendance', icon: 'event_available' },
     ];
+
+    const dropdownItems = [
+        { icon: 'person', label: 'My Profile', action: () => { } },
+        { icon: 'settings', label: 'Settings', action: () => { } },
+        { icon: 'help', label: 'Help & Support', action: () => { } },
+        { divider: true },
+        { icon: 'logout', label: 'Logout', action: () => { }, danger: true },
+    ];
+
+    // close dropdown when clicking outside
+    useEffect(() => {
+        function handleClickOutside(e) {
+            if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+                setShowDropdown(false);
+            }
+        }
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
 
     return (
         <aside className="hidden lg:flex w-64 flex-col glass-sidebar h-screen sticky top-0 animate-slide-in-left">
@@ -45,15 +69,48 @@ function Sidebar({ currentPage, onNavigate }) {
                     </nav>
                 </div>
 
-                {/* user info */}
-                <div className="flex items-center gap-3 p-3 rounded-xl glass-card">
-                    <div className="h-10 w-10 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center text-white font-medium text-sm shadow-lg shadow-blue-500/20">
-                        AK
-                    </div>
-                    <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-white truncate">Akash Khandari</p>
-                        <p className="text-xs text-blue-300/50 truncate">Admin Portal</p>
-                    </div>
+                {/* user info with dropdown */}
+                <div className="relative" ref={dropdownRef}>
+                    {/* dropdown menu - positioned above */}
+                    {showDropdown && (
+                        <div className="absolute bottom-full left-0 right-0 mb-2 glass-dropdown z-50">
+                            <div className="py-1">
+                                {dropdownItems.map((item, idx) =>
+                                    item.divider ? (
+                                        <div key={idx} className="glass-dropdown-divider" />
+                                    ) : (
+                                        <button
+                                            key={idx}
+                                            className="glass-dropdown-item"
+                                            onClick={() => { item.action(); setShowDropdown(false); }}
+                                        >
+                                            <span className={`material-symbols-outlined text-lg ${item.danger ? 'text-red-400' : ''}`}>
+                                                {item.icon}
+                                            </span>
+                                            <span className={item.danger ? 'text-red-400' : ''}>{item.label}</span>
+                                        </button>
+                                    )
+                                )}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* clickable user card */}
+                    <button
+                        className="flex items-center gap-3 p-3 rounded-xl glass-card w-full text-left group"
+                        onClick={() => setShowDropdown(!showDropdown)}
+                    >
+                        <div className="h-10 w-10 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center text-white font-medium text-sm shadow-lg shadow-blue-500/20">
+                            AK
+                        </div>
+                        <div className="flex-1 min-w-0">
+                            <p className="text-sm font-medium text-white truncate">Akash Khandari</p>
+                            <p className="text-xs text-blue-300/50 truncate">Admin Portal</p>
+                        </div>
+                        <span className={`material-symbols-outlined text-blue-400/40 text-lg transition-transform duration-200 ${showDropdown ? 'rotate-180' : ''}`}>
+                            expand_more
+                        </span>
+                    </button>
                 </div>
             </div>
         </aside>

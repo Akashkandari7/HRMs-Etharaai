@@ -3,9 +3,36 @@
  * by Akash Khandari
  */
 
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect, useContext, useRef } from 'react';
 import { attendanceApi } from '../api';
 import { NavigationContext } from '../App';
+
+/* animated number counter hook */
+function useAnimatedCounter(target, duration = 800) {
+    const [count, setCount] = useState(0);
+    const prevTarget = useRef(0);
+
+    useEffect(() => {
+        if (target === null || target === undefined) return;
+        const start = prevTarget.current;
+        const diff = target - start;
+        if (diff === 0) return;
+
+        const startTime = performance.now();
+        function animate(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // ease out cubic
+            const eased = 1 - Math.pow(1 - progress, 3);
+            setCount(Math.round(start + diff * eased));
+            if (progress < 1) requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+        prevTarget.current = target;
+    }, [target, duration]);
+
+    return count;
+}
 
 function Dashboard() {
     const [stats, setStats] = useState(null);
@@ -30,10 +57,14 @@ function Dashboard() {
         }
     }
 
-    // go to employees page when add button clicked
     function handleAddEmployee() {
         navigate('employees');
     }
+
+    // animated counters
+    const totalEmp = useAnimatedCounter(stats?.summary?.totalEmployees ?? 0);
+    const presentToday = useAnimatedCounter(stats?.summary?.presentToday ?? 0);
+    const absentToday = useAnimatedCounter(stats?.summary?.absentToday ?? 0);
 
     if (loading) {
         return (
@@ -86,13 +117,13 @@ function Dashboard() {
                 </button>
             </div>
 
-            {/* 3 stat cards */}
+            {/* 3 stat cards with animated counters */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="glass-card p-5 animate-slide-up stagger-1">
                     <div className="flex justify-between items-start">
                         <div>
                             <p className="text-blue-300/70 text-sm">Total Employees</p>
-                            <h2 className="text-3xl font-bold text-white mt-1">{summary.totalEmployees}</h2>
+                            <h2 className="text-3xl font-bold text-white mt-1 animate-counter">{totalEmp}</h2>
                         </div>
                         <div className="bg-blue-500/15 p-2 rounded-lg">
                             <span className="material-symbols-outlined text-blue-400">person</span>
@@ -107,7 +138,7 @@ function Dashboard() {
                     <div className="flex justify-between items-start">
                         <div>
                             <p className="text-blue-300/70 text-sm">Today's Present</p>
-                            <h2 className="text-3xl font-bold text-white mt-1">{summary.presentToday}</h2>
+                            <h2 className="text-3xl font-bold text-white mt-1 animate-counter">{presentToday}</h2>
                         </div>
                         <div className="bg-emerald-500/15 p-2 rounded-lg">
                             <span className="material-symbols-outlined text-emerald-400">check_circle</span>
@@ -120,7 +151,7 @@ function Dashboard() {
                     <div className="flex justify-between items-start">
                         <div>
                             <p className="text-blue-300/70 text-sm">Today's Absent</p>
-                            <h2 className="text-3xl font-bold text-white mt-1">{summary.absentToday}</h2>
+                            <h2 className="text-3xl font-bold text-white mt-1 animate-counter">{absentToday}</h2>
                         </div>
                         <div className="bg-red-500/15 p-2 rounded-lg">
                             <span className="material-symbols-outlined text-red-400">cancel</span>
