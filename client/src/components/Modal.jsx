@@ -1,10 +1,10 @@
 function Modal({ title, onClose, children }) {
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
-            <div className="relative w-full max-w-md bg-white rounded-xl shadow-xl">
-                <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
-                    <h3 className="font-semibold text-slate-800">{title}</h3>
-                    <button onClick={onClose} className="text-slate-400 hover:text-slate-600">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 glass-modal-overlay animate-fade-in">
+            <div className="relative w-full max-w-md glass-modal animate-scale-in">
+                <div className="flex items-center justify-between px-5 py-4 border-b border-blue-500/10">
+                    <h3 className="font-semibold text-white">{title}</h3>
+                    <button onClick={onClose} className="text-slate-400 hover:text-white transition-colors duration-200">
                         <span className="material-symbols-outlined">close</span>
                     </button>
                 </div>

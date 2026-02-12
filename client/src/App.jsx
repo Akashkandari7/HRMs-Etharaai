@@ -1,7 +1,7 @@
 /*
  * HRMS Lite - Human Resource Management System
  * 
- * Developed by: Santosh Kumar
+ * Developed by: Akash Khandari
  * College: KR Mangalam University
  * 
  * A lightweight HRMS for managing employees and attendance
@@ -50,22 +50,27 @@ function App() {
   return (
     <ToastContext.Provider value={showToast}>
       <NavigationContext.Provider value={setCurrentPage}>
-        <div className="flex min-h-screen bg-slate-50">
+        {/* decorative floating orbs */}
+        <div className="bg-orb bg-orb-1"></div>
+        <div className="bg-orb bg-orb-2"></div>
+        <div className="bg-orb bg-orb-3"></div>
+
+        <div className="flex min-h-screen relative z-10">
           <Sidebar currentPage={currentPage} onNavigate={setCurrentPage} />
 
           <main className="flex-1 flex flex-col min-h-screen">
             {/* mobile header */}
-            <header className="flex lg:hidden items-center justify-between p-4 bg-white border-b border-slate-200">
-              <div className="flex items-center gap-2 font-semibold text-slate-800">
-                <div className="bg-blue-500 rounded-lg h-8 w-8 flex items-center justify-center text-white font-bold text-sm">HR</div>
+            <header className="flex lg:hidden items-center justify-between p-4 glass-sidebar">
+              <div className="flex items-center gap-2 font-semibold text-white">
+                <div className="bg-blue-500 rounded-lg h-8 w-8 flex items-center justify-center text-white font-bold text-sm animate-pulse-glow">HR</div>
                 HRMS Lite
               </div>
-              <button className="p-2 text-slate-600">
+              <button className="p-2 text-blue-300 hover:text-white transition-colors">
                 <span className="material-symbols-outlined">menu</span>
               </button>
             </header>
 
-            <div className="flex-1 p-6 lg:p-8">
+            <div className="flex-1 p-6 lg:p-8 animate-fade-in">
               {renderPage()}
             </div>
           </main>

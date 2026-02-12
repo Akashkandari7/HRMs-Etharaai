@@ -1,6 +1,6 @@
 /*
  * Attendance page - mark and view attendance
- * by Santosh Kumar
+ * by Akash Khandari
  */
 
 import { useState, useEffect } from 'react';
@@ -84,11 +84,11 @@ function Attendance() {
         return (
             <div className="space-y-6">
                 <div>
-                    <h1 className="text-2xl font-bold text-slate-800">Attendance Management</h1>
-                    <p className="text-slate-500 text-sm mt-1">Track daily logs and manage employee attendance records.</p>
+                    <h1 className="text-2xl font-bold text-white">Attendance Management</h1>
+                    <p className="text-blue-300/60 text-sm mt-1">Track daily logs and manage employee attendance records.</p>
                 </div>
                 <div className="flex items-center justify-center py-20">
-                    <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-500 border-t-transparent"></div>
+                    <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-400 border-t-transparent"></div>
                 </div>
             </div>
         );
@@ -97,12 +97,12 @@ function Attendance() {
     return (
         <div className="space-y-6">
             {/* header */}
-            <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 animate-fade-in">
                 <div>
-                    <h1 className="text-2xl font-bold text-slate-800">Attendance Management</h1>
-                    <p className="text-slate-500 text-sm mt-1">Track daily logs and manage employee attendance records.</p>
+                    <h1 className="text-2xl font-bold text-white">Attendance Management</h1>
+                    <p className="text-blue-300/60 text-sm mt-1">Track daily logs and manage employee attendance records.</p>
                 </div>
-                <button className="px-4 py-2.5 border border-slate-200 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2">
+                <button className="glass-card px-4 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white flex items-center gap-2 transition-colors">
                     <span className="material-symbols-outlined text-lg">download</span>
                     Export Report
                 </button>
@@ -111,17 +111,17 @@ function Attendance() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {/* left side - mark attendance form */}
                 <div className="space-y-4">
-                    <div className="bg-white rounded-xl border border-slate-200 p-5">
-                        <h3 className="font-semibold text-slate-800 mb-1">Mark Attendance</h3>
-                        <p className="text-slate-400 text-sm mb-4">Quickly log status for an employee.</p>
+                    <div className="glass-card p-5 animate-slide-up stagger-1">
+                        <h3 className="font-semibold text-white mb-1">Mark Attendance</h3>
+                        <p className="text-blue-300/50 text-sm mb-4">Quickly log status for an employee.</p>
 
                         <div className="space-y-4">
                             <div>
-                                <label className="block text-sm font-medium text-slate-700 mb-1">Select Employee</label>
+                                <label className="block text-sm font-medium text-blue-200/80 mb-1">Select Employee</label>
                                 <div className="relative">
-                                    <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">person</span>
+                                    <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-blue-400/50 text-lg">person</span>
                                     <select
-                                        className="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none bg-white"
+                                        className="glass-input w-full pl-10 pr-4 py-2.5 rounded-lg text-sm appearance-none"
                                         value={selectedEmployee}
                                         onChange={e => setSelectedEmployee(e.target.value)}
                                     >
@@ -136,12 +136,12 @@ function Attendance() {
                             </div>
 
                             <div>
-                                <label className="block text-sm font-medium text-slate-700 mb-1">Date</label>
+                                <label className="block text-sm font-medium text-blue-200/80 mb-1">Date</label>
                                 <div className="relative">
-                                    <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">calendar_month</span>
+                                    <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-blue-400/50 text-lg">calendar_month</span>
                                     <input
                                         type="date"
-                                        className="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                        className="glass-input w-full pl-10 pr-4 py-2.5 rounded-lg text-sm"
                                         value={selectedDate}
                                         onChange={e => setSelectedDate(e.target.value)}
                                     />
@@ -149,21 +149,21 @@ function Attendance() {
                             </div>
 
                             <div>
-                                <label className="block text-sm font-medium text-slate-700 mb-2">Status</label>
+                                <label className="block text-sm font-medium text-blue-200/80 mb-2">Status</label>
                                 <div className="flex gap-2">
                                     <button
-                                        className={`flex-1 py-2.5 rounded-lg text-sm font-medium border transition ${selectedStatus === 'Present'
-                                            ? 'bg-green-500 text-white border-green-500'
-                                            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                                        className={`flex-1 py-2.5 rounded-lg text-sm font-medium border transition-all duration-300 ${selectedStatus === 'Present'
+                                            ? 'bg-emerald-500/80 text-white border-emerald-400/50 shadow-lg shadow-emerald-500/20'
+                                            : 'glass-card text-slate-300 hover:text-white'
                                             }`}
                                         onClick={() => setSelectedStatus('Present')}
                                     >
                                         Present
                                     </button>
                                     <button
-                                        className={`flex-1 py-2.5 rounded-lg text-sm font-medium border transition ${selectedStatus === 'Absent'
-                                            ? 'bg-slate-700 text-white border-slate-700'
-                                            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                                        className={`flex-1 py-2.5 rounded-lg text-sm font-medium border transition-all duration-300 ${selectedStatus === 'Absent'
+                                            ? 'bg-slate-600/80 text-white border-slate-500/50 shadow-lg shadow-slate-500/20'
+                                            : 'glass-card text-slate-300 hover:text-white'
                                             }`}
                                         onClick={() => setSelectedStatus('Absent')}
                                     >
@@ -175,7 +175,7 @@ function Attendance() {
                             <button
                                 onClick={handleMarkAttendance}
                                 disabled={submitting || !selectedEmployee}
-                                className="w-full bg-blue-500 hover:bg-blue-600 text-white py-2.5 rounded-lg text-sm font-medium disabled:opacity-50"
+                                className="w-full glass-btn py-2.5 rounded-lg text-sm font-medium disabled:opacity-50"
                             >
                                 {submitting ? 'Saving...' : 'Log Attendance'}
                             </button>
@@ -183,16 +183,16 @@ function Attendance() {
                     </div>
 
                     {/* today summary */}
-                    <div className="bg-blue-500 rounded-xl p-5 text-white">
-                        <h3 className="font-semibold mb-4">Today's Summary</h3>
+                    <div className="glass-card p-5 animate-slide-up stagger-2" style={{ background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.4), rgba(99, 102, 241, 0.3))' }}>
+                        <h3 className="font-semibold text-white mb-4">Today's Summary</h3>
                         <div className="flex gap-8">
                             <div>
-                                <p className="text-3xl font-bold">{stats.present}</p>
-                                <p className="text-blue-200 text-sm">PRESENT</p>
+                                <p className="text-3xl font-bold text-white">{stats.present}</p>
+                                <p className="text-blue-200/60 text-sm">PRESENT</p>
                             </div>
                             <div>
-                                <p className="text-3xl font-bold">{stats.absent}</p>
-                                <p className="text-blue-200 text-sm">ABSENT</p>
+                                <p className="text-3xl font-bold text-white">{stats.absent}</p>
+                                <p className="text-blue-200/60 text-sm">ABSENT</p>
                             </div>
                         </div>
                     </div>
@@ -200,29 +200,29 @@ function Attendance() {
 
                 {/* right side - recent logs table */}
                 <div className="lg:col-span-2">
-                    <div className="bg-white rounded-xl border border-slate-200">
-                        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
-                            <h3 className="font-semibold text-slate-800">Recent Logs</h3>
+                    <div className="glass-table animate-slide-up stagger-3">
+                        <div className="flex items-center justify-between px-5 py-4 border-b border-blue-500/10">
+                            <h3 className="font-semibold text-white">Recent Logs</h3>
                             <div className="relative">
-                                <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+                                <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-blue-400/50 text-lg">search</span>
                                 <input
                                     type="text"
                                     placeholder="Search by name, date..."
-                                    className="pl-10 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-64"
+                                    className="glass-input pl-10 pr-4 py-2 rounded-lg text-sm w-64"
                                 />
                             </div>
                         </div>
 
                         {records.length === 0 ? (
                             <div className="p-12 text-center">
-                                <span className="material-symbols-outlined text-4xl text-slate-300 mb-2">event_busy</span>
-                                <p className="text-slate-800 font-medium">No attendance records</p>
-                                <p className="text-slate-500 text-sm">Mark attendance for employees</p>
+                                <span className="material-symbols-outlined text-4xl text-blue-400/30 mb-2">event_busy</span>
+                                <p className="text-white font-medium">No attendance records</p>
+                                <p className="text-blue-300/50 text-sm">Mark attendance for employees</p>
                             </div>
                         ) : (
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left text-sm">
-                                    <thead className="bg-slate-50 text-xs uppercase text-slate-500 border-b border-slate-100">
+                                    <thead className="text-xs uppercase text-blue-300/60 border-b border-blue-500/10">
                                         <tr>
                                             <th className="px-5 py-3 font-medium">Employee</th>
                                             <th className="px-5 py-3 font-medium">Date</th>
@@ -230,34 +230,34 @@ function Attendance() {
                                             <th className="px-5 py-3 font-medium">Status</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-slate-100">
+                                    <tbody className="divide-y divide-blue-500/5">
                                         {records.slice(0, 10).map(rec => {
                                             const initials = rec.full_name?.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() || '??';
-                                            const colors = ['bg-teal-100 text-teal-600', 'bg-orange-100 text-orange-600', 'bg-blue-100 text-blue-600', 'bg-purple-100 text-purple-600'];
+                                            const colors = ['bg-teal-500/20 text-teal-300', 'bg-orange-500/20 text-orange-300', 'bg-blue-500/20 text-blue-300', 'bg-purple-500/20 text-purple-300'];
                                             const colorIdx = (rec.full_name?.length || 0) % colors.length;
                                             const time = rec.marked_at ? new Date(rec.marked_at).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) : '--:--';
 
                                             return (
-                                                <tr key={rec.id} className="hover:bg-slate-50">
+                                                <tr key={rec.id} className="hover:bg-blue-500/5 transition-colors">
                                                     <td className="px-5 py-4">
                                                         <div className="flex items-center gap-3">
                                                             <div className={`h-9 w-9 rounded-full flex items-center justify-center text-sm font-medium ${colors[colorIdx]}`}>
                                                                 {initials}
                                                             </div>
                                                             <div>
-                                                                <p className="font-medium text-slate-800">{rec.full_name}</p>
-                                                                <p className="text-slate-400 text-xs">{rec.department}</p>
+                                                                <p className="font-medium text-white">{rec.full_name}</p>
+                                                                <p className="text-blue-300/40 text-xs">{rec.department}</p>
                                                             </div>
                                                         </div>
                                                     </td>
-                                                    <td className="px-5 py-4 text-slate-600">
+                                                    <td className="px-5 py-4 text-slate-300">
                                                         {new Date(rec.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                                                     </td>
-                                                    <td className="px-5 py-4 text-slate-500">{time}</td>
+                                                    <td className="px-5 py-4 text-slate-400">{time}</td>
                                                     <td className="px-5 py-4">
                                                         <span className={`px-3 py-1 rounded-full text-xs font-medium ${rec.status === 'Present'
-                                                            ? 'bg-green-100 text-green-600'
-                                                            : 'bg-red-100 text-red-600'
+                                                            ? 'bg-emerald-500/20 text-emerald-300'
+                                                            : 'bg-red-500/20 text-red-300'
                                                             }`}>
                                                             {rec.status}
                                                         </span>

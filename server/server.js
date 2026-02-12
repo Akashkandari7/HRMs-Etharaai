@@ -1,6 +1,6 @@
 /*
  * HRMS Lite Backend Server
- * Developed by: Santosh Kumar
+ * Developed by: Akash Khandari
  * College: KR Mangalam University
  */
 

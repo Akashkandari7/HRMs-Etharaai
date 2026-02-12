@@ -1,6 +1,6 @@
 function Toast({ message, type = 'success' }) {
     return (
-        <div className={`flex items-center gap-3 px-4 py-3 rounded-lg shadow-lg text-white ${type === 'success' ? 'bg-green-500' : 'bg-red-500'
+        <div className={`glass-toast flex items-center gap-3 px-4 py-3 text-white animate-slide-up ${type === 'success' ? 'glass-toast-success' : 'glass-toast-error'
             }`}>
             <span className="material-symbols-outlined text-lg">
                 {type === 'success' ? 'check_circle' : 'error'}

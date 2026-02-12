@@ -2,7 +2,7 @@
 
 A lightweight Human Resource Management System for managing employees and tracking daily attendance.
 
-**Developed by:** Santosh Kumar  
+**Developed by:** Akash Khandari  
 **College:** KR Mangalam University
 
 ![Node.js](https://img.shields.io/badge/Node.js-18+-green)
@@ -129,7 +129,7 @@ hrms-lite/
 
 ## Author
 
-**Santosh Kumar**  
+**Akash Khandari**  
 KR Mangalam University
 
 ## License

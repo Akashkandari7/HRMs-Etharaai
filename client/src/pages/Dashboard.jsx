@@ -1,6 +1,6 @@
 /*
  * Dashboard page - shows stats and recent hires
- * by Santosh Kumar
+ * by Akash Khandari
  */
 
 import { useState, useEffect, useContext } from 'react';
@@ -39,11 +39,11 @@ function Dashboard() {
         return (
             <div className="space-y-6">
                 <div>
-                    <h1 className="text-2xl font-bold text-slate-800">Dashboard</h1>
-                    <p className="text-slate-500 text-sm mt-1">Overview of your workforce metrics and recent activity.</p>
+                    <h1 className="text-2xl font-bold text-white">Dashboard</h1>
+                    <p className="text-blue-300/60 text-sm mt-1">Overview of your workforce metrics and recent activity.</p>
                 </div>
                 <div className="flex items-center justify-center py-20">
-                    <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-500 border-t-transparent"></div>
+                    <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-400 border-t-transparent"></div>
                 </div>
             </div>
         );
@@ -53,11 +53,11 @@ function Dashboard() {
         return (
             <div className="space-y-6">
                 <div>
-                    <h1 className="text-2xl font-bold text-slate-800">Dashboard</h1>
+                    <h1 className="text-2xl font-bold text-white">Dashboard</h1>
                 </div>
-                <div className="bg-white rounded-xl border border-slate-200 p-8 text-center">
-                    <p className="text-red-500 mb-4">{error}</p>
-                    <button onClick={loadStats} className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+                <div className="glass-card p-8 text-center">
+                    <p className="text-red-400 mb-4">{error}</p>
+                    <button onClick={loadStats} className="glass-btn px-4 py-2 rounded-lg">
                         Try Again
                     </button>
                 </div>
@@ -72,14 +72,14 @@ function Dashboard() {
     return (
         <div className="space-y-6">
             {/* header with add btn */}
-            <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 animate-fade-in">
                 <div>
-                    <h1 className="text-2xl font-bold text-slate-800">Dashboard</h1>
-                    <p className="text-slate-500 text-sm mt-1">Overview of your workforce metrics and recent activity.</p>
+                    <h1 className="text-2xl font-bold text-white">Dashboard</h1>
+                    <p className="text-blue-300/60 text-sm mt-1">Overview of your workforce metrics and recent activity.</p>
                 </div>
                 <button
                     onClick={handleAddEmployee}
-                    className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2.5 rounded-lg font-medium text-sm flex items-center gap-2 shadow-sm"
+                    className="glass-btn px-4 py-2.5 rounded-lg font-medium text-sm flex items-center gap-2"
                 >
                     <span className="material-symbols-outlined text-lg">add</span>
                     Add Employee
@@ -88,65 +88,65 @@ function Dashboard() {
 
             {/* 3 stat cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-white rounded-xl border border-slate-200 p-5">
+                <div className="glass-card p-5 animate-slide-up stagger-1">
                     <div className="flex justify-between items-start">
                         <div>
-                            <p className="text-slate-500 text-sm">Total Employees</p>
-                            <h2 className="text-3xl font-bold text-slate-800 mt-1">{summary.totalEmployees}</h2>
+                            <p className="text-blue-300/70 text-sm">Total Employees</p>
+                            <h2 className="text-3xl font-bold text-white mt-1">{summary.totalEmployees}</h2>
                         </div>
-                        <div className="bg-blue-50 p-2 rounded-lg">
-                            <span className="material-symbols-outlined text-blue-500">person</span>
+                        <div className="bg-blue-500/15 p-2 rounded-lg">
+                            <span className="material-symbols-outlined text-blue-400">person</span>
                         </div>
                     </div>
-                    <p className="text-xs text-green-500 mt-3 flex items-center gap-1">
+                    <p className="text-xs text-emerald-400 mt-3 flex items-center gap-1">
                         <span>↗</span> Active workforce members
                     </p>
                 </div>
 
-                <div className="bg-white rounded-xl border border-slate-200 p-5">
+                <div className="glass-card p-5 animate-slide-up stagger-2">
                     <div className="flex justify-between items-start">
                         <div>
-                            <p className="text-slate-500 text-sm">Today's Present</p>
-                            <h2 className="text-3xl font-bold text-slate-800 mt-1">{summary.presentToday}</h2>
+                            <p className="text-blue-300/70 text-sm">Today's Present</p>
+                            <h2 className="text-3xl font-bold text-white mt-1">{summary.presentToday}</h2>
                         </div>
-                        <div className="bg-green-50 p-2 rounded-lg">
-                            <span className="material-symbols-outlined text-green-500">check_circle</span>
+                        <div className="bg-emerald-500/15 p-2 rounded-lg">
+                            <span className="material-symbols-outlined text-emerald-400">check_circle</span>
                         </div>
                     </div>
-                    <p className="text-xs text-green-500 mt-3">{rate}% attendance rate today</p>
+                    <p className="text-xs text-emerald-400 mt-3">{rate}% attendance rate today</p>
                 </div>
 
-                <div className="bg-white rounded-xl border border-slate-200 p-5">
+                <div className="glass-card p-5 animate-slide-up stagger-3">
                     <div className="flex justify-between items-start">
                         <div>
-                            <p className="text-slate-500 text-sm">Today's Absent</p>
-                            <h2 className="text-3xl font-bold text-slate-800 mt-1">{summary.absentToday}</h2>
+                            <p className="text-blue-300/70 text-sm">Today's Absent</p>
+                            <h2 className="text-3xl font-bold text-white mt-1">{summary.absentToday}</h2>
                         </div>
-                        <div className="bg-red-50 p-2 rounded-lg">
-                            <span className="material-symbols-outlined text-red-500">cancel</span>
+                        <div className="bg-red-500/15 p-2 rounded-lg">
+                            <span className="material-symbols-outlined text-red-400">cancel</span>
                         </div>
                     </div>
-                    <p className="text-xs text-orange-500 mt-3">{summary.notMarkedToday} not marked</p>
+                    <p className="text-xs text-amber-400 mt-3">{summary.notMarkedToday} not marked</p>
                 </div>
             </div>
 
             {/* recent hires table */}
-            <div className="bg-white rounded-xl border border-slate-200">
-                <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
-                    <h3 className="font-semibold text-slate-800">Recent Hires</h3>
-                    <button onClick={() => navigate('employees')} className="text-blue-500 text-sm font-medium hover:underline">View All</button>
+            <div className="glass-table animate-slide-up stagger-4">
+                <div className="flex items-center justify-between px-5 py-4 border-b border-blue-500/10">
+                    <h3 className="font-semibold text-white">Recent Hires</h3>
+                    <button onClick={() => navigate('employees')} className="text-blue-400 text-sm font-medium hover:text-blue-300 transition-colors">View All</button>
                 </div>
 
                 {employeeStats.length === 0 ? (
                     <div className="p-12 text-center">
-                        <span className="material-symbols-outlined text-4xl text-slate-300 mb-2">group</span>
-                        <p className="text-slate-800 font-medium">No employees yet</p>
-                        <p className="text-slate-500 text-sm">Add employees to see statistics</p>
+                        <span className="material-symbols-outlined text-4xl text-blue-400/30 mb-2">group</span>
+                        <p className="text-white font-medium">No employees yet</p>
+                        <p className="text-blue-300/50 text-sm">Add employees to see statistics</p>
                     </div>
                 ) : (
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-sm">
-                            <thead className="bg-slate-50 text-xs uppercase text-slate-500 border-b border-slate-100">
+                            <thead className="text-xs uppercase text-blue-300/60 border-b border-blue-500/10">
                                 <tr>
                                     <th className="px-5 py-3 font-medium">Name</th>
                                     <th className="px-5 py-3 font-medium">Role</th>
@@ -155,38 +155,38 @@ function Dashboard() {
                                     <th className="px-5 py-3 font-medium">Date Added</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100">
+                            <tbody className="divide-y divide-blue-500/5">
                                 {employeeStats.slice(0, 5).map(emp => {
                                     const initials = emp.full_name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
-                                    const colors = ['bg-teal-100 text-teal-600', 'bg-orange-100 text-orange-600', 'bg-yellow-100 text-yellow-600', 'bg-purple-100 text-purple-600', 'bg-blue-100 text-blue-600'];
+                                    const colors = ['bg-teal-500/20 text-teal-300', 'bg-orange-500/20 text-orange-300', 'bg-yellow-500/20 text-yellow-300', 'bg-purple-500/20 text-purple-300', 'bg-blue-500/20 text-blue-300'];
                                     const colorIdx = emp.full_name.length % colors.length;
 
                                     return (
-                                        <tr key={emp.employee_id} className="hover:bg-slate-50">
+                                        <tr key={emp.employee_id} className="hover:bg-blue-500/5 transition-colors">
                                             <td className="px-5 py-4">
                                                 <div className="flex items-center gap-3">
                                                     <div className={`h-9 w-9 rounded-full flex items-center justify-center text-sm font-medium ${colors[colorIdx]}`}>
                                                         {initials}
                                                     </div>
                                                     <div>
-                                                        <p className="font-medium text-slate-800">{emp.full_name}</p>
-                                                        <p className="text-slate-400 text-xs">{emp.employee_id}@company.com</p>
+                                                        <p className="font-medium text-white">{emp.full_name}</p>
+                                                        <p className="text-blue-300/40 text-xs">{emp.employee_id}@company.com</p>
                                                     </div>
                                                 </div>
                                             </td>
-                                            <td className="px-5 py-4 text-slate-600">Employee</td>
+                                            <td className="px-5 py-4 text-slate-300">Employee</td>
                                             <td className="px-5 py-4">
-                                                <span className="px-2.5 py-1 rounded-md bg-blue-50 text-blue-600 text-xs font-medium border border-blue-100">
+                                                <span className="px-2.5 py-1 rounded-md bg-blue-500/15 text-blue-300 text-xs font-medium border border-blue-500/20">
                                                     {emp.department}
                                                 </span>
                                             </td>
                                             <td className="px-5 py-4">
                                                 <span className="flex items-center gap-1.5">
-                                                    <span className="h-2 w-2 rounded-full bg-green-500"></span>
-                                                    <span className="text-green-600 text-sm">Active</span>
+                                                    <span className="h-2 w-2 rounded-full bg-emerald-400"></span>
+                                                    <span className="text-emerald-400 text-sm">Active</span>
                                                 </span>
                                             </td>
-                                            <td className="px-5 py-4 text-slate-500">Recently</td>
+                                            <td className="px-5 py-4 text-slate-400">Recently</td>
                                         </tr>
                                     );
                                 })}
